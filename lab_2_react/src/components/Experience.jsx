@@ -11,11 +11,11 @@ const items = [
 
 function Experience() {
   return (
-    <section id="experience">
-      <h2>Досвід</h2>
+    <section id="experience" className="rounded-xl border border-gray-300 bg-white p-4 shadow-lg dark:border-gray-700 dark:bg-gray-800">
+      <h2 className="mb-3 text-xl font-semibold">Досвід</h2>
       {items.map((item) => (
-        <article key={item.title}>
-          <h3>{item.title}</h3>
+        <article key={item.title} className="mb-4 flex flex-col gap-1 hover:scale-[1.01] transition-transform">
+          <h3 className="font-medium">{item.title}</h3>
           <p>{item.text}</p>
         </article>
       ))}

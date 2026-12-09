@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* ЛР4: ручний перемикач теми через клас .dark на <html> */
+@custom-variant dark (&:where(.dark, .dark *));
