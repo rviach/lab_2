@@ -8,7 +8,7 @@ document.getElementById('system-info').textContent =
   `Платформа: ${saved.platform} · ${saved.userAgent}`;
 
 // 2. fetch: коментарі (номер поста = варіант, див. VARIANT)
-const VARIANT = 1;
+const VARIANT = 21;
 const reviewsList = document.getElementById('reviews-list');
 const reviewsStatus = document.getElementById('reviews-status');
 
