@@ -8,7 +8,7 @@ document.getElementById('system-info').textContent =
   `Платформа: ${saved.platform} · ${saved.userAgent}`;
 
 // 2. fetch: коментарі (номер поста = варіант, див. VARIANT)
-const VARIANT = 1;
+const VARIANT = 21;
 const reviewsList = document.getElementById('reviews-list');
 const reviewsStatus = document.getElementById('reviews-status');
 
@@ -54,6 +54,7 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   formStatus.textContent = 'Надсилаємо...';
   const body = Object.fromEntries(new FormData(form));
+  body.rating = Number(body.rating); // сервер очікує ціле число
   try {
     const res = await fetch('/api/contact', {
       method: 'POST',
