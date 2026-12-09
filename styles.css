@@ -62,3 +62,61 @@ a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ЛР4: модальне вікно, перемикач теми */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-box {
+  background: #fff;
+  color: #1f2937;
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.modal label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.modal input,
+.modal textarea {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+}
+
+body.dark {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+body.dark section {
+  background: #1f2937;
+  border-color: #374151;
+}
