@@ -58,10 +58,11 @@ app.post('/api/contact', async (request, reply) => {
   return reply.code(201).send({ ok: true, message: 'Feedback saved locally.', id: record.id });
 });
 
-// Помилки тіла (неправильний JSON, завелике тіло, неправильний Content-Type) для /api/: коротка відповідь без стеку
+// Помилки, які кидає сам Fastify (зіпсований JSON, завелике тіло, заборонений шлях):
+// 4xx означає помилку клієнта, решта 500. Стек і шляхи до файлів браузеру не віддаємо
 app.setErrorHandler((err, request, reply) => {
-  if (request.url.startsWith('/api/') && err.statusCode && err.statusCode < 500) {
-    return reply.code(err.statusCode).send({ ok: false, error: 'Invalid request body.' });
+  if (err.statusCode >= 400 && err.statusCode < 500) {
+    return reply.code(err.statusCode).send({ ok: false, error: 'Invalid request.' });
   }
   console.error(err);
   return reply.code(500).send({ ok: false, error: 'Internal server error.' });
