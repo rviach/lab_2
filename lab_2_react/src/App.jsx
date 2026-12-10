@@ -23,17 +23,17 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100">
       <Header
-        name="Раделицький"
+        name="Раделицький В'ячеслав"
         role="Студент групи КБ-206, кібербезпека"
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
       />
-      <main className="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
+      <main className="mx-auto grid max-w-6xl grid-cols-1 gap-6 p-6 md:grid-cols-2">
         <Experience />
         <Education />
         <Reviews />
+        <ContactForm />
       </main>
-      <ContactForm />
       <Footer />
     </div>
   );
