@@ -3,29 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Резюме — Раделицький (КБ-206)</title>
+    <title>Резюме: Раделицький В'ячеслав, КБ-206</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
+    <!-- Внутрішні стилі (internal): лише те, що стосується цієї однієї сторінки -->
+    <style>
+      footer {
+        text-align: center;
+        font-size: 0.9rem;
+      }
+    </style>
   </head>
   <body>
     <header>
-      <h1>Раделицький</h1>
-      <p>Студент групи КБ-206, кібербезпека</p>
-      <nav>
-        <a href="#experience">Досвід</a> |
-        <a href="#education">Освіта</a> |
-        <a href="#reviews">Відгуки</a> |
+      <h1>Раделицький В'ячеслав</h1>
+      <!-- Вбудований стиль (inline): один елемент, одне правило -->
+      <p style="letter-spacing: 0.03em">Студент групи КБ-206, кібербезпека</p>
+      <nav class="menu">
+        <a href="#experience">Досвід</a>
+        <a href="#education">Освіта</a>
+        <a href="#reviews">Відгуки</a>
         <a href="#contacts">Контакти</a>
         <button type="button" id="theme-toggle">Перемкнути тему</button>
       </nav>
     </header>
 
     <main>
-      <section id="about">
+      <section id="about" class="card">
         <h2>Про себе</h2>
         <p>Студент Національного університету «Львівська політехніка». Вивчаю мережі, бази даних, веброзробку та захист інформації.</p>
       </section>
 
-      <section id="experience">
+      <section id="experience" class="card">
         <h2>Досвід</h2>
         <article>
           <h3>Лабораторні роботи з мереж і баз даних</h3>
@@ -41,23 +50,23 @@
         </article>
       </section>
 
-      <section id="education">
+      <section id="education" class="card">
         <h2>Освіта</h2>
         <ul>
-          <li>Львівська політехніка, кібербезпека, КБ-206 (2026 — дотепер)</li>
+          <li>Львівська політехніка, кібербезпека, КБ-206 (з 2026 року)</li>
         </ul>
       </section>
 
-      <section id="reviews">
+      <section id="reviews" class="card">
         <h2>Відгуки</h2>
         <p id="reviews-status">Завантаження...</p>
         <ol id="reviews-list"></ol>
       </section>
 
-      <section id="contacts">
+      <section id="contacts" class="card">
         <h2>Контакти</h2>
         <ul>
-          <li>Email: <a href="mailto:student@example.com">student@example.com</a></li>
+          <li>GitHub: <a href="https://github.com/rviach" target="_blank" rel="noopener">github.com/rviach</a></li>
         </ul>
       </section>
     </main>
@@ -82,7 +91,7 @@
     </div>
 
     <footer>
-      <p>© 2026 Раделицький. Резюме для лабораторних робіт.</p>
+      <p>© 2026 Раделицький В'ячеслав. Резюме для лабораторних робіт.</p>
       <p id="system-info"></p>
     </footer>
 
