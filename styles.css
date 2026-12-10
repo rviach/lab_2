@@ -16,7 +16,7 @@ body {
 header, footer {
   padding: 1.5rem;
   color: #fff;
-  background: #1e3a8a;
+  background: #115e59;
 }
 
 h1, h2, h3 {
@@ -44,7 +44,7 @@ main {
 }
 
 .menu a {
-  color: #bfdbfe;
+  color: #99f6e4;
 }
 
 .card {
@@ -176,7 +176,7 @@ button:hover {
   margin: 1rem auto 0;
   text-align: left;
   font-size: 0.8rem;
-  color: #bfdbfe;
+  color: #99f6e4;
 }
 
 #system-info dd {

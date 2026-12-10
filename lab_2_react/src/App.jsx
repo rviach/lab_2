@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Header from './components/Header.jsx';
+import About from './components/About.jsx';
 import Experience from './components/Experience.jsx';
 import Education from './components/Education.jsx';
 import Reviews from './components/Reviews.jsx';
@@ -29,6 +30,7 @@ function App() {
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
       />
       <main className="mx-auto grid max-w-6xl grid-cols-1 gap-6 p-6 md:grid-cols-2">
+        <About />
         <Experience />
         <Education />
         <Reviews />

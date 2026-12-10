@@ -21,9 +21,9 @@ function Footer() {
   }, []);
 
   return (
-    <footer className="bg-blue-900 p-6 text-center text-sm text-white">
+    <footer className="bg-teal-800 p-6 text-center text-sm text-white">
       <p>© 2026 Раделицький В'ячеслав. Резюме для лабораторних робіт.</p>
-      <dl className="mx-auto mt-3 grid max-w-4xl grid-cols-[max-content_1fr] gap-x-4 gap-y-0.5 text-left text-xs text-blue-200">
+      <dl className="mx-auto mt-3 grid max-w-4xl grid-cols-[max-content_1fr] gap-x-4 gap-y-0.5 text-left text-xs text-teal-200">
         {entries.map(([key, value]) => (
           <div key={key} className="contents">
             <dt>{key}</dt>
