@@ -19,7 +19,7 @@ const app = Fastify({ logger: false, bodyLimit: BODY_LIMIT });
 app.register(fastifyStatic, { root: PUBLIC_DIR, prefix: '/' });
 
 // Перевірка на сервері: клієнтську можна обійти.
-// Додаткове поле варіанта 21 — rating: ціле число від 1 до 5 (рядок із цифр теж приймаємо)
+// Додаткове поле варіанта 21: rating, обов'язкове ціле число від 1 до 5
 function validate(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return { error: 'Request body must be a JSON object.' };
@@ -33,13 +33,10 @@ function validate(body) {
   }
   if (!EMAIL_RE.test(values.email)) return { error: 'A valid email address is required.' };
 
-  const raw = typeof body.rating === 'string' && /^\d+$/.test(body.rating.trim())
-    ? Number(body.rating.trim())
-    : body.rating;
-  if (!Number.isInteger(raw) || raw < 1 || raw > 5) {
+  if (!Number.isInteger(body.rating) || body.rating < 1 || body.rating > 5) {
     return { error: 'Field "rating" must be an integer from 1 to 5.' };
   }
-  values.rating = raw;
+  values.rating = body.rating;
   return { values };
 }
 
@@ -61,7 +58,7 @@ app.post('/api/contact', async (request, reply) => {
   return reply.code(201).send({ ok: true, message: 'Feedback saved locally.', id: record.id });
 });
 
-// Помилки тіла (неправильний JSON, завелике тіло, неправильний Content-Type) для /api/ — без стеку
+// Помилки тіла (неправильний JSON, завелике тіло, неправильний Content-Type) для /api/: коротка відповідь без стеку
 app.setErrorHandler((err, request, reply) => {
   if (request.url.startsWith('/api/') && err.statusCode && err.statusCode < 500) {
     return reply.code(err.statusCode).send({ ok: false, error: 'Invalid request body.' });

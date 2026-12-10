@@ -1,13 +1,11 @@
 {
   "name": "lab6-server",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Lab 6, variant 21: Fastify server with local feedback storage",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js"
   },
-  "keywords": [],
   "type": "commonjs",
   "dependencies": {
     "@fastify/static": "^11.0.0",
