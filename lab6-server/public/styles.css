@@ -1,0 +1,185 @@
+/* ЛР3, частина 1: зовнішній файл стилів (external), тут основна частина правил */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* --- Селектори тегів --- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #f9fafb;
+}
+
+header, footer {
+  padding: 1.5rem;
+  color: #fff;
+  background: #1e3a8a;
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5rem;
+  line-height: 1.25;
+}
+
+/* Макет сторінки: CSS Grid, дві колонки */
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* --- Селектори класів --- */
+/* Меню: Flexbox, один ряд з перенесенням */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menu a {
+  color: #bfdbfe;
+}
+
+.card {
+  padding: 1.25rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* --- Селектори ID --- */
+#about, #reviews, #contacts {
+  grid-column: 1 / -1;
+}
+
+/* --- Селектор атрибута: посилання на інші сайти --- */
+a[href^="https://"]::after {
+  content: " ↗";
+}
+
+/* --- Псевдокласи --- */
+.menu a:hover {
+  color: #fff;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+article:not(:last-child) {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Вузький екран: одна колонка замість двох */
+@media (max-width: 640px) {
+  main {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
+
+/* ЛР4: модальне вікно, перемикач теми */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-box {
+  background: #fff;
+  color: #1f2937;
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.modal label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.modal input,
+.modal textarea {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+}
+
+body.dark {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+body.dark .card {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+body.dark article:not(:last-child) {
+  border-color: #374151;
+}
+
+body.dark a[href^="https://"] {
+  color: #93c5fd;
+}
+
+button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  font: inherit;
+  color: #fff;
+  background: #1d4ed8;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+#system-info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.15rem 1rem;
+  max-width: 900px;
+  margin: 1rem auto 0;
+  text-align: left;
+  font-size: 0.8rem;
+  color: #bfdbfe;
+}
+
+#system-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

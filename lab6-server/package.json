@@ -1,0 +1,14 @@
+{
+  "name": "lab6-server",
+  "version": "1.0.0",
+  "description": "Lab 6, variant 21: Fastify server with local feedback storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.8"
+  }
+}

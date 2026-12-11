@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Резюме: Раделицький В'ячеслав, КБ-206</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Внутрішні стилі (internal): лише те, що стосується цієї однієї сторінки -->
+    <style>
+      footer {
+        text-align: center;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Раделицький В'ячеслав</h1>
+      <!-- Вбудований стиль (inline): один елемент, одне правило -->
+      <p style="letter-spacing: 0.03em">Студент групи КБ-206, кібербезпека</p>
+      <nav class="menu">
+        <a href="#experience">Досвід</a>
+        <a href="#education">Освіта</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#contacts">Контакти</a>
+        <button type="button" id="theme-toggle">Перемкнути тему</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about" class="card">
+        <h2>Про себе</h2>
+        <p>Студент Національного університету «Львівська політехніка». Вивчаю мережі, бази даних, веброзробку та захист інформації.</p>
+      </section>
+
+      <section id="experience" class="card">
+        <h2>Досвід</h2>
+        <article>
+          <h3>Лабораторні роботи з мереж і баз даних</h3>
+          <p>Налаштування VLAN, маршрутизації, NAT та VPN у Cisco Packet Tracer; проєктування БД і SQL-запити в MySQL.</p>
+        </article>
+        <article>
+          <h3>Веброзробка</h3>
+          <ul>
+            <li>HTML-розмітка та семантичні теги</li>
+            <li>React-компоненти і Vite</li>
+            <li>Серверні маршрути на Node.js</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="education" class="card">
+        <h2>Освіта</h2>
+        <ul>
+          <li>Львівська політехніка, кібербезпека, КБ-206 (з 2026 року)</li>
+        </ul>
+      </section>
+
+      <section id="reviews" class="card">
+        <h2>Відгуки</h2>
+        <p id="reviews-status">Завантаження...</p>
+        <ol id="reviews-list"></ol>
+      </section>
+
+      <section id="contacts" class="card">
+        <h2>Контакти</h2>
+        <ul>
+          <li>GitHub: <a href="https://github.com/rviach" target="_blank" rel="noopener">github.com/rviach</a></li>
+        </ul>
+        <button type="button" id="feedback-open">Написати мені</button>
+      </section>
+    </main>
+
+    <div id="feedback-modal" class="modal" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+        <div class="modal-head">
+          <h2 id="feedback-title">Зворотний зв'язок</h2>
+          <button type="button" id="feedback-close">Закрити</button>
+        </div>
+        <!-- Зовнішнього action немає: script.js надсилає форму на власний сервер, POST /api/contact.
+             novalidate вимикає перевірку браузера, щоб було видно відповіді сервера з кодом 400 -->
+        <form id="feedback-form" novalidate>
+          <label>Ім'я <input name="name" autocomplete="name" required /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+          <label>Тема <input name="subject" required /></label>
+          <label>Повідомлення <textarea name="message" rows="4" required></textarea></label>
+          <label>Оцінка сайту (від 1 до 5) <input name="rating" type="number" min="1" max="5" step="1" required /></label>
+          <button type="submit">Надіслати</button>
+        </form>
+        <p id="feedback-status" role="status"></p>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2026 Раделицький В'ячеслав. Резюме для лабораторних робіт.</p>
+      <dl id="system-info"></dl>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
